@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A product sold in the store",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "displayPrice": { "type": "string" },
+        "category": { "type": "string", "enum": ["Phones", "Accessories"] },
+        "brand": { "type": "string" },
+        "image": { "type": "string" },
+        "badge": { "type": "string" },
+        "features": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "price", "category", "brand", "image"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products available in the store"
+    }
+  }
+}
